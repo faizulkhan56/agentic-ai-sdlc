@@ -1,0 +1,63 @@
+version: 1
+default_mode: constrained
+
+agents:
+  requirement-agent:
+    allowed:
+      - read_project_documents
+      - draft_user_stories
+      - propose_acceptance_criteria
+      - summarize_uploaded_content
+    denied:
+      - approve_release
+      - merge_code
+      - change_production_config
+      - access_real_secrets
+
+  architect-agent:
+    allowed:
+      - read_requirements
+      - draft_technical_design
+      - identify_dependencies
+      - propose_api_contracts
+    denied:
+      - approve_its_own_design
+      - deploy_to_staging
+      - deploy_to_production
+      - rotate_credentials
+
+  issue-agent:
+    allowed:
+      - transform_approved_requirements_into_issues
+      - propose_labels_and_priorities
+      - generate_issue_descriptions
+    denied:
+      - close_human_review_tasks
+      - bypass_approval_steps
+      - mutate_audit_logs
+
+  developer-agent:
+    allowed:
+      - create_branch_recommendations
+      - draft_code_changes
+      - draft_tests
+      - prepare_pull_request_text
+    denied:
+      - merge_without_review
+      - disable_ci
+      - deploy_to_production
+      - use_real_credentials
+
+global_policies:
+  require_human_approval_for:
+    - technical_design_signoff
+    - staging_deployment
+    - production_deployment
+    - credential_changes
+    - policy_exceptions
+
+  audit_requirements:
+    - log_agent_inputs_and_outputs
+    - track_document_sources_used_for_rag
+    - record_human_approvals
+    - retain_issue_generation_traceability
